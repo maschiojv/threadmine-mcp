@@ -4,7 +4,7 @@
 
 Official [MCP](https://modelcontextprotocol.io) server for [ThreadMine](https://threadmine.dev). Paste a JVM thread dump into your AI assistant — Claude Code, Claude Desktop or Cursor — and get back the detected problems, a health score and a link to the full interactive report, without leaving the chat.
 
-**No account needed.** Without an API key the server uses the same public endpoint as the [threadmine.dev](https://threadmine.dev) analyzer. With a key, analyses land in your ThreadMine workspace.
+**No account needed.** Without an API key the server uses the same public endpoint as the [online thread dump analyzer](https://threadmine.dev/en/analyze). With a key, analyses land in your ThreadMine workspace.
 
 ## Tools
 
@@ -48,7 +48,7 @@ claude mcp add threadmine -- npx -y @threadmine/mcp
 | Limit | 5 analyses per hour, 20 per day, per IP | Your plan's quota ([pricing](https://threadmine.dev/en/pricing)) |
 | Report | Public link (`threadmine.dev/resultado/...`), anyone with it can open it, expires after 7 days | Private, in your workspace |
 
-To use your account, create an API key in the [web app](https://app.threadmine.dev) (**Settings → API Keys**) and set `THREADMINE_API_KEY` in the server's environment. For the plugin, export it in the shell that starts Claude Code; for the other setups, add it to the `env` block (`"env": { "THREADMINE_API_KEY": "tf_live_xxx" }`) or pass `-e THREADMINE_API_KEY=tf_live_xxx` to `claude mcp add`.
+To use your account, create an API key in the [web app](https://threadmine.dev) (**Settings → API Keys**) and set `THREADMINE_API_KEY` in the server's environment. For the plugin, export it in the shell that starts Claude Code; for the other setups, add it to the `env` block (`"env": { "THREADMINE_API_KEY": "tf_live_xxx" }`) or pass `-e THREADMINE_API_KEY=tf_live_xxx` to `claude mcp add`.
 
 ## Usage
 
@@ -66,6 +66,13 @@ The dump is sent to the ThreadMine API over TLS. Thread dumps can carry hostname
 ## Hung tests in CI
 
 When a JVM test hangs in GitHub Actions and the job hits `timeout-minutes`, [threadmine-action](https://github.com/maschiojv/threadmine-action) dumps the stuck test JVM and writes the same diagnosis to the job summary and the pull request. It's one line in the workflow (`uses: maschiojv/threadmine-action@v1`) and needs no account.
+
+## Guides
+
+- [ThreadMine MCP server](https://threadmine.dev/en/resources/mcp-server): what the server sends, what comes back and how the limits work.
+- [How to take a thread dump](https://threadmine.dev/en/resources/how-to-take-a-thread-dump): `jstack`, `jcmd`, `kill -3`, Kubernetes and Spring Boot Actuator.
+- [Thread dump analysis](https://threadmine.dev/en/resources/thread-dump-analysis): how to read the result, from thread states to lock chains.
+- [Virtual thread pinning](https://threadmine.dev/en/resources/virtual-thread-pinning): what a pinned carrier looks like in a dump and how to fix it.
 
 ## Notes
 
